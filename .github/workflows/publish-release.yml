@@ -15,9 +15,4 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          RELEASE_ID=$(gh release list --json name,isDraft,databaseId --jq '.[] | select(.isDraft == true and .name == "MERCURY IDE 1 v.19.16.2") | .databaseId' | head -n 1)
-          if [ -z "$RELEASE_ID" ]; then
-            echo "Draft release MERCURY IDE 1 v.19.16.2 not found"
-            exit 1
-          fi
-          gh release edit "$RELEASE_ID" --draft=false
+          gh release edit "v.19.16.2" --draft=false
